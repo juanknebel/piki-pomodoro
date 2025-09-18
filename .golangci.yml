@@ -1,0 +1,83 @@
+# golangci-lint configuration for piki-pomodoro
+# Based on constitutional requirements for Go code quality
+
+run:
+  timeout: 5m
+  issues-exit-code: 1
+  tests: true
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  govet:
+    check-shadowing: true
+    enable-all: true
+
+  gocyclo:
+    min-complexity: 10
+
+  gofmt:
+    simplify: true
+
+  goimports:
+    local-prefixes: piki-pomodoro
+
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  misspell:
+    locale: US
+
+  unused:
+    check-exported: false
+
+linters:
+  enable:
+    - errcheck      # Check for unchecked errors
+    - gosimple      # Simplify code
+    - govet         # Vet examines Go source code
+    - ineffassign   # Detect ineffectual assignments
+    - staticcheck   # Static analysis checks
+    - typecheck     # Type-check Go code
+    - unused        # Check for unused constants, variables, functions
+    - gofmt         # Check if code is gofmt-ed
+    - goimports     # Check if imports are formatted
+    - goconst       # Find repeated strings that could be constants
+    - gocyclo       # Check cyclomatic complexity
+    - misspell      # Find commonly misspelled English words
+    - unconvert     # Remove unnecessary type conversions
+    - unparam       # Report unused function parameters
+    - gosec         # Security-focused linter
+    - bodyclose     # Check HTTP response bodies are closed
+    - rowserrcheck  # Check SQL rows.Err is checked
+    - sqlclosecheck # Check SQL Close() calls
+
+  disable:
+    - gochecknoinits # We might need init() for database setup
+
+issues:
+  exclude-rules:
+    # Exclude test files from some checks
+    - path: _test\.go
+      linters:
+        - gocyclo
+        - errcheck
+        - gosec
+
+    # Exclude generated files
+    - path: \.pb\.go
+      linters:
+        - gofmt
+        - goimports
+        - unused
+
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+output:
+  format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true
