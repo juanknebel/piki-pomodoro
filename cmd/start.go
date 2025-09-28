@@ -22,12 +22,15 @@ var (
 // startCmd represents the start command
 var startCmd = &cobra.Command{
 	Use:   "start",
-	Short: "Start a Pomodoro cycle with work and break periods",
-	Long: `Start a Pomodoro cycle that alternates between work and break sessions.
+	Short: "Start a Pomodoro timer with customizable intervals",
+	Long: `Start a Pomodoro timer with customizable intervals.
 
-The application will run in the foreground and display a visual countdown.
-After 4 work sessions, a long break is taken instead of a short break.
+The timer alternates between work sessions and break periods.
+After 4 work sessions, a long break is taken.
 Press Ctrl+C to stop the current session.
+
+Usage:
+  piki-pomodoro start [flags]
 
 Examples:
   piki-pomodoro start                                                    # Default: 25m work, 5m break, 15m long break
@@ -436,7 +439,7 @@ func formatTime(d time.Duration) string {
 func init() {
 	rootCmd.AddCommand(startCmd)
 
-	startCmd.Flags().StringVarP(&workDuration, "work", "w", "", "work session duration (e.g., 25m, 30m)")
-	startCmd.Flags().StringVarP(&breakDuration, "break", "b", "", "break session duration (e.g., 5m, 10m)")
-	startCmd.Flags().StringVarP(&longBreakDuration, "long-break", "l", "", "long break session duration (e.g., 15m, 20m)")
+	startCmd.Flags().StringVarP(&workDuration, "work", "w", "", "work duration (e.g. 25m)")
+	startCmd.Flags().StringVarP(&breakDuration, "break", "b", "", "break duration (e.g. 5m)")
+	startCmd.Flags().StringVarP(&longBreakDuration, "long-break", "l", "", "long break duration (e.g. 15m)")
 }

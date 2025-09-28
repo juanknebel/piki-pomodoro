@@ -23,7 +23,7 @@ func TestAppStateTableSchema(t *testing.T) {
 
 	// This query will fail because the table doesn't exist yet
 	// When implemented, the app_state table should have this exact schema
-	expectedSchema := `
+	_ = `
 	CREATE TABLE app_state (
 		key TEXT PRIMARY KEY NOT NULL,
 		value TEXT NOT NULL,
@@ -355,7 +355,7 @@ func TestAppStateTableDataIntegrity(t *testing.T) {
 		maxLength := 10000 // 10KB should be sufficient for configuration
 
 		longValue := string(make([]byte, maxLength+1))
-		_, err := db.Exec(`
+		_, _ = db.Exec(`
 			INSERT INTO app_state (key, value)
 			VALUES (?, ?)
 		`, "test_key", longValue)

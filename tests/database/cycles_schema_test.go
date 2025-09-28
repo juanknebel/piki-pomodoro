@@ -23,7 +23,7 @@ func TestCyclesTableSchema(t *testing.T) {
 
 	// This query will fail because the table doesn't exist yet
 	// When implemented, the cycles table should have this exact schema
-	expectedSchema := `
+	_ = `
 	CREATE TABLE cycles (
 		id TEXT PRIMARY KEY NOT NULL,
 		number INTEGER NOT NULL,
@@ -221,7 +221,7 @@ func TestCyclesTableConstraints(t *testing.T) {
 	t.Run("number must be positive", func(t *testing.T) {
 		// Should handle negative cycle numbers appropriately
 		// This is a business rule that should be enforced
-		_, err := db.Exec(`
+		_, _ = db.Exec(`
 			INSERT INTO cycles (id, number, start_time)
 			VALUES ('test-cycle-id', -1, datetime('now'))
 		`)
@@ -244,7 +244,7 @@ func TestCyclesTableBusinessRules(t *testing.T) {
 	t.Run("work_sessions_completed cannot exceed total_cycles", func(t *testing.T) {
 		// This business rule should be enforced either by check constraint
 		// or application logic
-		_, err := db.Exec(`
+		_, _ = db.Exec(`
 			INSERT INTO cycles (id, number, start_time, total_cycles, work_sessions_completed)
 			VALUES ('test-cycle-id', 1, datetime('now'), 4, 5)
 		`)

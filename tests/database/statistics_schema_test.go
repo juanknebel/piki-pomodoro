@@ -23,7 +23,7 @@ func TestStatisticsTableSchema(t *testing.T) {
 
 	// This query will fail because the table doesn't exist yet
 	// When implemented, the statistics table should have this exact schema
-	expectedSchema := `
+	_ = `
 	CREATE TABLE statistics (
 		id TEXT PRIMARY KEY NOT NULL,
 		date DATE NOT NULL,
@@ -251,7 +251,7 @@ func TestStatisticsTableConstraints(t *testing.T) {
 
 	t.Run("completion_rate is between 0.0 and 1.0", func(t *testing.T) {
 		// Business rule: completion rate should be a percentage (0.0 to 1.0)
-		_, err := db.Exec(`
+		_, _ = db.Exec(`
 			INSERT INTO statistics (id, date, period_type, completion_rate)
 			VALUES ('stat-id', '2023-01-01', 'daily', 1.5)
 		`)
@@ -354,7 +354,7 @@ func TestStatisticsTableDataIntegrity(t *testing.T) {
 
 		for _, invalidDate := range invalidDates {
 			t.Run("invalid_date_"+invalidDate, func(t *testing.T) {
-				_, err := db.Exec(`
+				_, _ = db.Exec(`
 					INSERT INTO statistics (id, date, period_type)
 					VALUES (?, ?, ?)
 				`, "stat-id", invalidDate, "daily")

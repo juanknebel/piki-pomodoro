@@ -25,7 +25,7 @@ func TestSessionsTableSchema(t *testing.T) {
 
 	// This query will fail because the table doesn't exist yet
 	// When implemented, the sessions table should have this exact schema
-	expectedSchema := `
+	_ = `
 	CREATE TABLE sessions (
 		id TEXT PRIMARY KEY NOT NULL,
 		type TEXT NOT NULL CHECK(type IN ('work', 'short_break', 'long_break')),

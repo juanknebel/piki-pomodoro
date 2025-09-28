@@ -11,7 +11,8 @@ import (
 )
 
 var (
-	showStats bool
+	showStats   bool
+	showVersion bool
 )
 
 // rootCmd represents the base command when called without any subcommands
@@ -20,21 +21,29 @@ var rootCmd = &cobra.Command{
 	Short: "A simple Pomodoro timer for the command line",
 	Long: `Piki Pomodoro is a simple command-line Pomodoro timer.
 
-The timer alternates between work sessions and break periods.
+The timer supports customizable intervals with defaults: 25m work, 5m break, 15m long break.
 All sessions run in the foreground with a visual countdown.
 
 Usage:
-  piki-pomodoro start --work 25m --break 5m --long-break 15m
-  piki-pomodoro --stats
+  piki-pomodoro start [flags]                                        # Start Pomodoro timer
+  piki-pomodoro start --work 25m --break 5m --long-break 15m        # Custom durations
+  piki-pomodoro stats [period]                                      # Show statistics
+  piki-pomodoro version                                              # Show version
+  piki-pomodoro completion [shell]                                   # Generate shell completion
 
-This will start an infinite cycle of:
-- 25 minute work sessions
-- 5 minute break sessions
-- 15 minute long break after 4 work sessions
+Available Commands:
+- start      Start a Pomodoro timer
+- stats      Show usage statistics
+- version    Show version information
+- completion Generate shell completion
 
 Press Ctrl+C to stop the timer at any time.`,
 
 	Run: func(cmd *cobra.Command, args []string) {
+		if showVersion {
+			fmt.Printf("piki-pomodoro version %s\n", getVersion())
+			return
+		}
 		if showStats {
 			showStatistics()
 			return
@@ -314,6 +323,12 @@ func formatDuration(d time.Duration) string {
 	return fmt.Sprintf("%dm", minutes)
 }
 
+// getVersion returns the current version from the version command
+func getVersion() string {
+	return "0.1.0" // This should match the version in version.go
+}
+
 func init() {
 	rootCmd.Flags().BoolVar(&showStats, "stats", false, "show usage statistics")
+	rootCmd.Flags().BoolVarP(&showVersion, "version", "v", false, "show version information")
 }

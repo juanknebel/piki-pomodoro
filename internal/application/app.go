@@ -126,6 +126,12 @@ func NewApplication(config *ApplicationConfig) (*Application, error) {
 		configManager:        configManager,
 	}
 
+	// Clean up any orphaned sessions from previous runs
+	if err := sessionManager.CleanupOrphanedSessions(); err != nil {
+		logger.Warn(fmt.Sprintf("Failed to cleanup orphaned sessions: %v", err))
+		// Don't fail initialization for this, just log a warning
+	}
+
 	logger.Info("Application initialized successfully")
 
 	return app, nil

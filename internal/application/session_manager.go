@@ -367,6 +367,26 @@ func (sm *SessionManager) ValidateTransition(fromType, toType domain.SessionType
 	return nil
 }
 
+// CleanupOrphanedSessions cleans up any sessions that might have been left active
+// due to abrupt application termination
+func (sm *SessionManager) CleanupOrphanedSessions() error {
+	// Find any active sessions
+	activeSession, err := sm.sessionRepo.FindActiveSession()
+	if err != nil {
+		return fmt.Errorf("failed to find active sessions: %w", err)
+	}
+
+	// If there's an active session, mark it as interrupted
+	if activeSession != nil {
+		activeSession.Interrupt()
+		if err := sm.sessionRepo.Update(activeSession); err != nil {
+			return fmt.Errorf("failed to mark orphaned session as interrupted: %w", err)
+		}
+	}
+
+	return nil
+}
+
 // GetSessionStatistics returns aggregated statistics for sessions
 func (sm *SessionManager) GetSessionStatistics(sessions []*domain.Session) *domain.SessionAggregate {
 	return domain.NewSessionAggregate(sessions)
